@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Official Arduino Studio Support Center. Find help, report bugs and request features.">
+  <title>Arduino Studio — Support Center</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #111a2d;
+      --panel2: #172238;
+      --text: #edf4ff;
+      --muted: #9aa9c0;
+      --accent: #58d8e8;
+      --border: #293750;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11,16,32,.95);
+    }
+
+    nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-link {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 75px 0 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 58px);
+      line-height: 1.12;
+      margin: 15px 0;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: auto;
+    }
+
+    .search {
+      max-width: 550px;
+      margin: 28px auto 0;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search input:focus {
+      border-color: var(--accent);
+    }
+
+    .section { padding: 30px 0; }
+
+    .section-title {
+      font-size: 21px;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: block;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+      transition: .2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card .icon {
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .card h3 { margin: 4px 0; }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .notice {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      padding: 22px;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    .notice p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 45px;
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .empty {
+      display: none;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media(max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 55px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a class="brand" href="./">
+      ARDUINO <span>STUDIO</span>
+    </a>
+    <a class="nav-link" href="#support">Support Center</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="eyebrow">OFFICIAL SUPPORT CENTER</div>
+    <h1>How can we help you?</h1>
+    <p>
+      Find solutions, report problems, and help us
+      improve Arduino Studio.
+    </p>
+
+    <div class="search">
+      <input
+        id="search"
+        type="search"
+        placeholder="Search help and support..."
+        aria-label="Search support categories"
+      >
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <h2 class="section-title">Support Categories</h2>
+
+    <div class="grid" id="cards">
+
+      <a class="card"
+         data-search="bug report error crash problem"
+         data-template="bug_report.yml">
+        <div class="icon">🐛</div>
+        <h3>Report a Bug</h3>
+        <p>Report application errors, crashes, and unexpected behavior.</p>
+        <div class="arrow">Submit bug report →</div>
+      </a>
+
+      <a class="card"
+         data-search="feature request suggestion idea"
+         data-template="feature_request.yml">
+        <div class="icon">💡</div>
+        <h3>Feature Request</h3>
+        <p>Suggest new features and improvements.</p>
+        <div class="arrow">Suggest a feature →</div>
+      </a>
+
+      <a class="card"
+         data-search="question help assistance"
+         data-template="question.yml">
+        <div class="icon">❓</div>
+        <h3>Ask a Question</h3>
+        <p>Ask questions about using Arduino Studio.</p>
+        <div class="arrow">Ask a question →</div>
+      </a>
+
+      <a class="card"
+         data-search="documentation guide tutorial"
+         href="pages/documentation.html">
+        <div class="icon">📚</div>
+        <h3>Documentation</h3>
+        <p>Read guides and technical documentation.</p>
+        <div class="arrow">Read documentation →</div>
+      </a>
+
+      <a class="card"
+         data-search="faq frequently asked questions"
+         href="pages/faq.html">
+        <div class="icon">📖</div>
+        <h3>FAQ</h3>
+        <p>Find answers to frequently asked questions.</p>
+        <div class="arrow">View FAQ →</div>
+      </a>
+
+      <a class="card"
+         data-search="known issues bugs status"
+         href="pages/known-issues.html">
+        <div class="icon">⚠️</div>
+        <h3>Known Issues</h3>
+        <p>See currently known problems.</p>
+        <div class="arrow">View issues →</div>
+      </a>
+
+    </div>
+
+    <div class="empty" id="empty">
+      No matching support category found.
+    </div>
+  </section>
+
+  <section class="notice">
+    <h2>Need more help?</h2>
+    <p>
+      All technical reports are managed through our
+      official GitHub Issue Tracker.
+    </p>
+    <p>
+      You may need a GitHub account to submit a report.
+      Never share passwords, API keys, or private tokens.
+    </p>
+    <a id="allIssues" class="arrow" href="#">
+      Open GitHub Issue Tracker →
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>Arduino Studio</strong>
+    <p>Find help. Report issues. Improve together.</p>
+    <p>© <span id="year"></span> Arduino Studio. Support Center.</p>
+  </div>
+</footer>
+
+<script>
+  // Configure this after creating the repository.
+  const GITHUB_OWNER = "YOUR_GITHUB_USERNAME";
+  const REPOSITORY = "arduino-studio-support";
+
+  const repoURL =
+    `https://github.com/${GITHUB_OWNER}/${REPOSITORY}`;
+
+  document.getElementById("allIssues").href =
+    `${repoURL}/issues`;
+
+  document.querySelectorAll("[data-template]").forEach(card => {
+    card.href =
+      `${repoURL}/issues/new?template=${card.dataset.template}`;
+  });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  const search = document.getElementById("search");
+  const cards = [...document.querySelectorAll("#cards .card")];
+  const empty = document.getElementById("empty");
+
+  search.addEventListener("input", () => {
+    const query = search.value.toLowerCase().trim();
+    let visible = 0;
+
+    cards.forEach(card => {
+      const content =
+        (card.innerText + " " + card.dataset.search).toLowerCase();
+
+      const match = content.includes(query);
+      card.style.display = match ? "" : "none";
+
+      if (match) visible++;
+    });
+
+    empty.style.display = visible ? "none" : "block";
+  });
+</script>
+
+</body>
+</html>
