@@ -1,353 +1,280 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Official Arduino Studio Support Center. Find help, report bugs and request features.">
-  <title>Arduino Studio — Support Center</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="The official Arduino Studio Support Center. Browse help, read documentation, report bugs, and suggest improvements.">
+  <title>Support Center — Arduino Studio</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b1020;
-      --panel: #111a2d;
-      --panel2: #172238;
-      --text: #edf4ff;
-      --muted: #9aa9c0;
-      --accent: #58d8e8;
-      --border: #293750;
+      --bg: #080d18;
+      --surface: #101827;
+      --surface-2: #141f31;
+      --line: #26364b;
+      --text: #edf5ff;
+      --muted: #9aabc1;
+      --cyan: #5ee7ef;
+      --blue: #7aa7ff;
+      --green: #8be0b0;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
     * { box-sizing: border-box; }
-
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
       color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(48, 119, 155, .22), transparent 48%),
+        var(--bg);
       line-height: 1.6;
     }
-
     a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(1080px, 92%);
-      margin: auto;
+    button, input { font: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8, 13, 24, .86);
+      border-bottom: 1px solid rgba(120, 153, 190, .16);
+      backdrop-filter: blur(16px);
     }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(11,16,32,.95);
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 850; letter-spacing: .09em; }
+    .brand-mark {
+      width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px;
+      color: #07121b; font-size: 17px; background: linear-gradient(135deg, var(--cyan), #80aaff);
+      box-shadow: 0 5px 24px rgba(94, 231, 239, .17);
     }
-
-    nav {
-      min-height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    .brand span { color: var(--cyan); }
+    .navlinks { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: 13px; }
+    .navlinks a:hover { color: var(--text); }
+    .nav-cta, .button-primary {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border: 1px solid rgba(94, 231, 239, .4); border-radius: 11px;
+      padding: 10px 15px; color: #07141b; background: var(--cyan);
+      font-size: 13px; font-weight: 800; transition: transform .18s, filter .18s;
     }
-
-    .brand {
-      font-weight: 800;
-      letter-spacing: .5px;
-    }
-
-    .brand span { color: var(--accent); }
-
-    .nav-link {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .hero {
-      padding: 75px 0 48px;
-      text-align: center;
-    }
-
+    .nav-cta:hover, .button-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .hero { padding: 82px 0 55px; text-align: center; }
     .eyebrow {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 11px;
+      border: 1px solid rgba(94, 231, 239, .22); border-radius: 999px;
+      color: var(--cyan); background: rgba(94, 231, 239, .06);
+      font-size: 10px; font-weight: 850; letter-spacing: .16em;
     }
-
-    h1 {
-      font-size: clamp(34px, 7vw, 58px);
-      line-height: 1.12;
-      margin: 15px 0;
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(139,224,176,.8); }
+    h1 { max-width: 780px; margin: 22px auto 15px; font-size: clamp(38px, 7vw, 68px); line-height: 1.04; letter-spacing: -.055em; }
+    h1 em { color: var(--cyan); font-style: normal; }
+    .hero-copy { max-width: 600px; margin: 0 auto; color: var(--muted); font-size: 16px; }
+    .searchbox {
+      width: min(630px, 100%); margin: 30px auto 0; display: flex; align-items: center; gap: 12px;
+      padding: 7px 8px 7px 17px; border: 1px solid #30445d; border-radius: 14px;
+      background: rgba(16, 24, 39, .92); box-shadow: 0 18px 55px rgba(0,0,0,.22);
     }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 580px;
-      margin: auto;
-    }
-
-    .search {
-      max-width: 550px;
-      margin: 28px auto 0;
-    }
-
-    .search input {
-      width: 100%;
-      padding: 15px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: white;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .search input:focus {
-      border-color: var(--accent);
-    }
-
-    .section { padding: 30px 0; }
-
-    .section-title {
-      font-size: 21px;
-      margin-bottom: 18px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
+    .searchbox .search-icon { color: var(--cyan); font-size: 19px; }
+    .searchbox input { min-width: 0; flex: 1; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 14px; }
+    .searchbox input::placeholder { color: #788aa2; }
+    .search-hint { padding: 4px 7px; border: 1px solid var(--line); border-radius: 6px; color: #8294ab; font-size: 10px; white-space: nowrap; }
+    .quick-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; color: var(--muted); font-size: 12px; }
+    .quick-links a:hover { color: var(--cyan); }
+    .section { padding: 34px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 19px; }
+    .kicker { color: var(--cyan); font-size: 10px; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
+    h2 { margin: 5px 0 0; font-size: 25px; letter-spacing: -.035em; }
+    .section-desc { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .card {
-      display: block;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 22px;
-      transition: .2s;
+      min-height: 190px; display: flex; flex-direction: column; align-items: flex-start;
+      padding: 21px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(20,31,49,.96), rgba(13,21,35,.96));
+      transition: border-color .2s, transform .2s, background .2s;
     }
-
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+    .card:hover { transform: translateY(-4px); border-color: rgba(94,231,239,.58); background: #142238; }
+    .card-top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .card-icon {
+      width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px;
+      background: rgba(94,231,239,.09); border: 1px solid rgba(94,231,239,.15); font-size: 19px;
     }
-
-    .card .icon {
-      font-size: 25px;
-      margin-bottom: 8px;
+    .card-tag { color: #7f94ad; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .card h3 { margin: 17px 0 5px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .card-link { margin-top: auto; padding-top: 17px; color: var(--cyan); font-size: 12px; font-weight: 750; }
+    .empty { display: none; padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
+    .wide-panel {
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: center;
+      margin: 28px 0 12px; padding: 27px; border: 1px solid var(--line); border-radius: 20px;
+      background: linear-gradient(115deg, rgba(24,47,65,.8), rgba(16,24,39,.92));
     }
-
-    .card h3 { margin: 4px 0; }
-
-    .card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 5px 0;
+    .wide-panel h2 { margin-top: 7px; }
+    .wide-panel p { max-width: 560px; color: var(--muted); font-size: 13px; }
+    .panel-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .button-secondary {
+      display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px;
+      border: 1px solid #3a5069; border-radius: 11px; color: var(--text); font-size: 12px; font-weight: 750;
+      background: rgba(8,13,24,.28);
     }
-
-    .arrow {
-      color: var(--accent);
-      font-size: 13px;
-      margin-top: 12px;
+    .button-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+    .safety {
+      display: flex; gap: 13px; align-items: flex-start; margin: 18px 0 45px; padding: 17px 19px;
+      border: 1px solid rgba(122,167,255,.2); border-radius: 14px; background: rgba(122,167,255,.055);
     }
-
-    .notice {
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      padding: 22px;
-      border-radius: 15px;
-      margin: 20px 0;
+    .safety-icon { font-size: 19px; }
+    .safety strong { display: block; margin-bottom: 2px; font-size: 12px; }
+    .safety p { margin: 0; color: var(--muted); font-size: 11px; }
+    footer { border-top: 1px solid rgba(120,153,190,.16); padding: 25px 0 32px; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .footer-brand { color: var(--text); font-weight: 800; letter-spacing: .08em; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: var(--cyan); }
+    @media (max-width: 760px) {
+      .navlinks { gap: 14px; }
+      .navlinks a:not(.nav-cta) { display: none; }
+      .hero { padding: 65px 0 40px; }
+      .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .wide-panel { grid-template-columns: 1fr; }
+      .section-head { align-items: flex-start; flex-direction: column; }
     }
-
-    .notice p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    footer {
-      margin-top: 45px;
-      border-top: 1px solid var(--border);
-      padding: 25px 0;
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-    }
-
-    .empty {
-      display: none;
-      color: var(--muted);
-      text-align: center;
-      padding: 20px;
-    }
-
-    @media(max-width: 520px) {
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1100px); }
+      .nav { min-height: 64px; }
+      .nav-cta { padding: 8px 10px; font-size: 11px; }
+      .brand { font-size: 11px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .hero { padding-top: 54px; }
+      .hero-copy { font-size: 14px; }
+      .searchbox { padding-left: 12px; }
+      .search-hint { display: none; }
       .grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 55px; }
+      .card { min-height: 165px; }
+      .wide-panel { padding: 21px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="./" aria-label="Arduino Studio Support home">
+        <span class="brand-mark">A</span>
+        <span>ARDUINO <span>STUDIO</span></span>
+      </a>
+      <div class="navlinks">
+        <a href="#help">Help topics</a>
+        <a href="#community">Community support</a>
+        <a class="nav-cta" href="https://github.com/arxmlbots/arduino-studio-support/issues">Open an issue ↗</a>
+      </div>
+    </nav>
+  </header>
 
-<header>
-  <nav class="container">
-    <a class="brand" href="./">
-      ARDUINO <span>STUDIO</span>
-    </a>
-    <a class="nav-link" href="#support">Support Center</a>
-  </nav>
-</header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> OFFICIAL SUPPORT CENTER</div>
+      <h1>Let's get you back to <em>building.</em></h1>
+      <p class="hero-copy">Find answers, explore the guides, or tell us what needs fixing. We're building Arduino Studio together.</p>
+      <label class="searchbox">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search help topics, reports, documentation..." aria-label="Search help topics">
+        <span class="search-hint">SEARCH</span>
+      </label>
+      <div class="quick-links">
+        <span>Popular:</span>
+        <a href="https://github.com/arxmlbots/arduino-studio-support/issues/new?template=bug_report.yml">Report a bug</a>
+        <a href="https://github.com/arxmlbots/arduino-studio-support/issues/new?template=question.yml">Ask a question</a>
+        <a href="https://github.com/arxmlbots/arduino-studio-support">Repository</a>
+      </div>
+    </section>
 
-<main class="container">
+    <section class="section" id="help">
+      <div class="section-head">
+        <div><div class="kicker">Support resources</div><h2>How can we help?</h2></div>
+        <p class="section-desc">Choose the path that best matches what you need. Reports and suggestions are tracked transparently on GitHub.</p>
+      </div>
+      <div class="grid" id="cards">
+        <a class="card" data-search="bug report crash error broken issue problem" href="https://github.com/arxmlbots/arduino-studio-support/issues/new?template=bug_report.yml">
+          <div class="card-top"><span class="card-icon">🐛</span><span class="card-tag">Troubleshooting</span></div>
+          <h3>Report a bug</h3><p>Something not working as expected? Send us the details so we can investigate.</p><span class="card-link">Create bug report ↗</span>
+        </a>
+        <a class="card" data-search="feature request idea suggestion improvement" href="https://github.com/arxmlbots/arduino-studio-support/issues/new?template=feature_request.yml">
+          <div class="card-top"><span class="card-icon">✦</span><span class="card-tag">Ideas</span></div>
+          <h3>Suggest a feature</h3><p>Share an idea or improvement that could make Arduino Studio better.</p><span class="card-link">Submit a suggestion ↗</span>
+        </a>
+        <a class="card" data-search="question help assistance support ask" href="https://github.com/arxmlbots/arduino-studio-support/issues/new?template=question.yml">
+          <div class="card-top"><span class="card-icon">☏</span><span class="card-tag">Get help</span></div>
+          <h3>Ask a question</h3><p>Need clarification or help with something? Open a support question.</p><span class="card-link">Ask the community ↗</span>
+        </a>
+        <a class="card" data-search="documentation guide tutorial instructions readme" href="https://github.com/arxmlbots/arduino-studio-support#readme">
+          <div class="card-top"><span class="card-icon">▤</span><span class="card-tag">Learn</span></div>
+          <h3>Documentation</h3><p>Browse the repository's current project and support information.</p><span class="card-link">Read documentation ↗</span>
+        </a>
+        <a class="card" data-search="faq frequently asked questions answers" href="#faq">
+          <div class="card-top"><span class="card-icon">？</span><span class="card-tag">Quick answers</span></div>
+          <h3>Frequently asked questions</h3><p>Learn how to submit a report and where support discussions happen.</p><span class="card-link">See quick answers ↓</span>
+        </a>
+        <a class="card" data-search="known issues open bugs status tracker" href="https://github.com/arxmlbots/arduino-studio-support/issues?q=is%3Aissue+is%3Aopen">
+          <div class="card-top"><span class="card-icon">◎</span><span class="card-tag">Transparency</span></div>
+          <h3>Known issues</h3><p>Check open reports and follow progress on problems already submitted.</p><span class="card-link">Browse open issues ↗</span>
+        </a>
+      </div>
+      <div class="empty" id="empty">No matching help topics. Try another search.</div>
+    </section>
 
-  <section class="hero">
-    <div class="eyebrow">OFFICIAL SUPPORT CENTER</div>
-    <h1>How can we help you?</h1>
-    <p>
-      Find solutions, report problems, and help us
-      improve Arduino Studio.
-    </p>
+    <section class="wide-panel" id="community">
+      <div>
+        <div class="kicker">Built in the open</div>
+        <h2>Support that grows with the project.</h2>
+        <p>Arduino Studio uses GitHub to organize bug reports, feature requests, and questions. You can follow discussions and see updates in one place.</p>
+      </div>
+      <div class="panel-actions">
+        <a class="button-primary" href="https://github.com/arxmlbots/arduino-studio-support/issues">Visit issue tracker ↗</a>
+        <a class="button-secondary" href="https://github.com/arxmlbots/arduino-studio-support">View repository ↗</a>
+      </div>
+    </section>
 
-    <div class="search">
-      <input
-        id="search"
-        type="search"
-        placeholder="Search help and support..."
-        aria-label="Search support categories"
-      >
+    <section class="section" id="faq">
+      <div class="section-head">
+        <div><div class="kicker">Before you submit</div><h2>Quick answers</h2></div>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="card-top"><span class="card-icon">①</span><span class="card-tag">Reporting</span></div><h3>Where do I report a bug?</h3><p>Choose “Report a bug”. GitHub will open a guided form to collect the details.</p></article>
+        <article class="card"><div class="card-top"><span class="card-icon">②</span><span class="card-tag">Account</span></div><h3>Do I need a GitHub account?</h3><p>Yes. GitHub requires you to sign in before creating or commenting on an issue.</p></article>
+        <article class="card"><div class="card-top"><span class="card-icon">③</span><span class="card-tag">Privacy</span></div><h3>What should I keep private?</h3><p>Never post passwords, API keys, access tokens, or personal information in public reports.</p></article>
+      </div>
+    </section>
+
+    <aside class="safety">
+      <span class="safety-icon">🔒</span>
+      <div><strong>Keep your account and device safe</strong><p>GitHub issues are public. Remove secrets and private data from logs or screenshots before submitting them. For security vulnerabilities, do not publish exploit details in a public issue.</p></div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">ARDUINO STUDIO</div><div>Find help. Report issues. Improve together.</div><div>© <span id="year"></span> Arduino Studio Support Center.</div></div>
+      <div class="footer-links"><a href="https://github.com/arxmlbots/arduino-studio-support">GitHub</a><a href="https://github.com/arxmlbots/arduino-studio-support/issues">Issue tracker</a></div>
     </div>
-  </section>
+  </footer>
 
-  <section class="section" id="support">
-    <h2 class="section-title">Support Categories</h2>
-
-    <div class="grid" id="cards">
-
-      <a class="card"
-         data-search="bug report error crash problem"
-         data-template="bug_report.yml">
-        <div class="icon">🐛</div>
-        <h3>Report a Bug</h3>
-        <p>Report application errors, crashes, and unexpected behavior.</p>
-        <div class="arrow">Submit bug report →</div>
-      </a>
-
-      <a class="card"
-         data-search="feature request suggestion idea"
-         data-template="feature_request.yml">
-        <div class="icon">💡</div>
-        <h3>Feature Request</h3>
-        <p>Suggest new features and improvements.</p>
-        <div class="arrow">Suggest a feature →</div>
-      </a>
-
-      <a class="card"
-         data-search="question help assistance"
-         data-template="question.yml">
-        <div class="icon">❓</div>
-        <h3>Ask a Question</h3>
-        <p>Ask questions about using Arduino Studio.</p>
-        <div class="arrow">Ask a question →</div>
-      </a>
-
-      <a class="card"
-         data-search="documentation guide tutorial"
-         href="pages/documentation.html">
-        <div class="icon">📚</div>
-        <h3>Documentation</h3>
-        <p>Read guides and technical documentation.</p>
-        <div class="arrow">Read documentation →</div>
-      </a>
-
-      <a class="card"
-         data-search="faq frequently asked questions"
-         href="pages/faq.html">
-        <div class="icon">📖</div>
-        <h3>FAQ</h3>
-        <p>Find answers to frequently asked questions.</p>
-        <div class="arrow">View FAQ →</div>
-      </a>
-
-      <a class="card"
-         data-search="known issues bugs status"
-         href="pages/known-issues.html">
-        <div class="icon">⚠️</div>
-        <h3>Known Issues</h3>
-        <p>See currently known problems.</p>
-        <div class="arrow">View issues →</div>
-      </a>
-
-    </div>
-
-    <div class="empty" id="empty">
-      No matching support category found.
-    </div>
-  </section>
-
-  <section class="notice">
-    <h2>Need more help?</h2>
-    <p>
-      All technical reports are managed through our
-      official GitHub Issue Tracker.
-    </p>
-    <p>
-      You may need a GitHub account to submit a report.
-      Never share passwords, API keys, or private tokens.
-    </p>
-    <a id="allIssues" class="arrow" href="#">
-      Open GitHub Issue Tracker →
-    </a>
-  </section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <strong>Arduino Studio</strong>
-    <p>Find help. Report issues. Improve together.</p>
-    <p>© <span id="year"></span> Arduino Studio. Support Center.</p>
-  </div>
-</footer>
-
-<script>
-  // Configure this after creating the repository.
-  const GITHUB_OWNER = "arxmlbots";
-  const REPOSITORY = "arduino-studio-support";
-
-  const repoURL =
-    `https://github.com/${GITHUB_OWNER}/${REPOSITORY}`;
-
-  document.getElementById("allIssues").href =
-    `${repoURL}/issues`;
-
-  document.querySelectorAll("[data-template]").forEach(card => {
-    card.href =
-      `${repoURL}/issues/new?template=${card.dataset.template}`;
-  });
-
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-  const search = document.getElementById("search");
-  const cards = [...document.querySelectorAll("#cards .card")];
-  const empty = document.getElementById("empty");
-
-  search.addEventListener("input", () => {
-    const query = search.value.toLowerCase().trim();
-    let visible = 0;
-
-    cards.forEach(card => {
-      const content =
-        (card.innerText + " " + card.dataset.search).toLowerCase();
-
-      const match = content.includes(query);
-      card.style.display = match ? "" : "none";
-
-      if (match) visible++;
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const search = document.getElementById("search");
+    const cards = [...document.querySelectorAll("#cards .card")];
+    const empty = document.getElementById("empty");
+    search.addEventListener("input", () => {
+      const query = search.value.toLocaleLowerCase().trim();
+      let visible = 0;
+      cards.forEach(card => {
+        const text = (card.innerText + " " + (card.dataset.search || "")).toLocaleLowerCase();
+        const match = text.includes(query);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      empty.style.display = visible ? "none" : "block";
     });
-
-    empty.style.display = visible ? "none" : "block";
-  });
-</script>
-
+  </script>
 </body>
 </html>
