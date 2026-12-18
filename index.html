@@ -325,16 +325,6 @@
         safety:["Jago keamanan akun jo parangkek","Laporan GitHub bisa diliek urang banyak. Hapus rahasia jo data pribadi dari log atau gambar sabalun mangirim. Jan publikasikan rincian eksploitasi celah keamanan di laporan umum."],
         footer:["Cari bantuan. Laporkan masalah. Tingkekkan basamo.","GitHub","Pelacak laporan"]
       },
-      ban: {
-        nav:["Topik bantuan","Bantuan komunitas","Buka laporan ↗"],
-        hero:["PUSAT BANTUAN RESMI","Ayo <em>ngawangun malih.</em>","Cari jawaban, baca panduan, atawa bari tahu kami apa nang perlu dibenerakan. Ayo kembangkan Arduino Studio sama-sama.","Cari topik bantuan, laporan, dokumentasi...","Nang populer:","Laporkan bug","Batakun","Repositori"],
-        help:["Sumber bantuan","Ada nang kawa kami bantu?","Pilih bagian nang paling cocok. Laporan wan usulan dicatat terbuka di GitHub."],
-        cards:[["Mambari solusi","Laporkan bug","Ada nang kada bajalan kaya nang diharapakan? Kirim rinciannya supaya kawa kami pariksa.","Buat laporan bug ↗"],["Gagasan","Usulkan fitur","Bagikan gagasan atawa usulan gasan mambuat Arduino Studio labih baik.","Kirim usulan ↗"],["Minta bantuan","Batakun","Perlu panjelasan? Buka pertanyaan bantuan.","Takun komunitas ↗"],["Belajar","Dokumentasi","Baca informasi proyek wan bantuan di repositori.","Baca dokumentasi ↗"],["Jawaban capat","Pertanyaan nang rancak ditakunakan","Pahami cara mangirim laporan wan wadah diskusi bantuan.","Lihat jawaban ↓"],["Transparansi","Masalah nang sudah diketahui","Pariksa laporan nang masih terbuka wan kamajuannya.","Lihat laporan terbuka ↗"]],
-        empty:"Kada ada topik nang cocok. Coba kata pencarian lain.",community:["Dibangun terbuka","Bantuan nang tumbuh bersama proyek.","Arduino Studio memakai GitHub gasan maatur laporan bug, usulan fitur, wan pertanyaan. Ikuti diskusi wan pembaruan di sabuting wadah.","Buka pelacak laporan ↗","Lihat repositori ↗"],
-        faq:["Sabalum mangirim","Jawaban capat",[["Laporan","Di mana melaporkan bug?","Pilih “Laporkan bug”. GitHub akan membuka formulir panduan."],["Akun","Apa perlu akun GitHub?","Inggih. Harus masuk sabalum mambuat laporan atawa komentar."],["Privasi","Apa nang harus dirahasiakan?","Jangan kirim kata sandi, API key, access token, atawa informasi pribadi ka laporan publik."]]],
-        safety:["Jaga keamanan akun wan perangkat","Laporan GitHub kawa dilihat publik. Hapus rahasia wan data pribadi dari log atawa gambar sabalum mangirim. Jangan publikasikan rincian eksploitasi celah keamanan di laporan umum."],
-        footer:["Cari bantuan. Laporkan masalah. Tingkatkan bersama.","GitHub","Pelacak laporan"]
-      },
       it: {
         nav:["Argomenti di supporto","Supporto della community","Apri una segnalazione ↗"],
         hero:["CENTRO ASSISTENZA UFFICIALE","Torniamo a <em>costruire.</em>","Trova risposte, consulta le guide o segnala ciò che non funziona. Miglioriamo Arduino Studio insieme.","Cerca argomenti, segnalazioni e documentazione...","Popolari:","Segnala un bug","Fai una domanda","Repository"],
@@ -370,7 +360,7 @@
       set("#empty",t.empty);set("#community .kicker",t.community[0]);set("#community h2",t.community[1]);set("#community p",t.community[2]);set("#community .button-primary",t.community[3]);set("#community .button-secondary",t.community[4]);
       set("#faq .kicker",t.faq[0]);set("#faq h2",t.faq[1]);document.querySelectorAll("#faq .card").forEach((c,i)=>{const p=c.querySelectorAll(".card-tag,h3,p");t.faq[2][i].forEach((v,j)=>{if(p[j])p[j].textContent=v;});});
       set(".safety strong",t.safety[0]);set(".safety p",t.safety[1]);const f=document.querySelector(".footer-inner");if(f){const d=f.querySelectorAll("div");if(d[1])d[1].textContent=t.footer[0];const a=f.querySelectorAll(".footer-links a");if(a[0])a[0].textContent=t.footer[1];if(a[1])a[1].textContent=t.footer[2];}
-      document.title=({su:"Puseur Pitulung — Arduino Studio",bew:"Pusat Bantuan — Arduino Studio",mad:"Pusat Bhântowan — Arduino Studio",min:"Pusat Bantuan — Arduino Studio",ban:"Pusat Bantuan — Arduino Studio",it:"Centro assistenza — Arduino Studio",th:"ศูนย์ช่วยเหลือ — Arduino Studio"})[code]|| (code==="id"?"Pusat Dukungan — Arduino Studio":code==="ms"?"Pusat Sokongan — Arduino Studio":code==="jv"?"Pusat Pitulungan — Arduino Studio":"Support Center — Arduino Studio");
+      document.title=({su:"Puseur Pitulung — Arduino Studio",bew:"Pusat Bantuan — Arduino Studio",mad:"Pusat Bhântowan — Arduino Studio",min:"Pusat Bantuan — Arduino Studio",it:"Centro assistenza — Arduino Studio",th:"ศูนย์ช่วยเหลือ — Arduino Studio"})[code]|| (code==="id"?"Pusat Dukungan — Arduino Studio":code==="ms"?"Pusat Sokongan — Arduino Studio":code==="jv"?"Pusat Pitulungan — Arduino Studio":"Support Center — Arduino Studio");
       picker.value=code;search.dispatchEvent(new Event("input"));
     }
     function choose(code){if(code!=="auto"){localStorage.setItem("arduinoStudioLanguage",code);apply(code);return;}localStorage.removeItem("arduinoStudioLanguage");const prefs=(navigator.languages||[navigator.language||"en"]).map(x=>x.toLowerCase().split("-")[0]);apply(prefs.find(x=>packs[x])||"en");}
