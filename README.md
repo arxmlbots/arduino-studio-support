@@ -1,10 +1,6 @@
-# arduino-studio-support
-Official support center for Arduino Studio — documentation, bug reports, feature requests, and user assistance.
-
-
 # Arduino Studio Support Center
 
-Official support website for Arduino Studio.
+Official support website for Arduino Studio — documentation, bug reports, feature requests, and user assistance.
 
 ## Features
 - Bug reporting
